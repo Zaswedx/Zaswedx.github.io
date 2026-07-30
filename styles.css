@@ -1,0 +1,372 @@
+:root {
+  color-scheme: dark;
+  --bg: #080b10;
+  --surface: #101722;
+  --surface-strong: #172131;
+  --text: #f3f7fb;
+  --muted: #a8b6c8;
+  --accent: #62e6ba;
+  --accent-strong: #9af3d5;
+  --border: #293749;
+  --shadow: 0 1.5rem 4rem rgb(0 0 0 / 28%);
+  --max-width: 72rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 20rem;
+  background:
+    radial-gradient(circle at 80% 4%, rgb(98 230 186 / 9%), transparent 24rem),
+    var(--bg);
+  color: var(--text);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  line-height: 1.65;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 0.2rem solid var(--accent);
+  outline-offset: 0.25rem;
+  border-radius: 0.2rem;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.7rem 1rem;
+  transform: translateY(-160%);
+  border-radius: 999px;
+  background: var(--accent);
+  color: #04110d;
+  font-weight: 800;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.section-shell,
+.nav-shell {
+  width: min(calc(100% - 2.5rem), var(--max-width));
+  margin-inline: auto;
+}
+
+.site-header {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  border-bottom: 1px solid rgb(41 55 73 / 75%);
+  background: rgb(8 11 16 / 86%);
+  backdrop-filter: blur(1rem);
+}
+
+.nav-shell {
+  display: flex;
+  min-height: 4.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.brand-mark {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 1.25rem rgb(98 230 186 / 65%);
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-list a:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.hero {
+  padding: clamp(5rem, 12vw, 9rem) 0 clamp(4rem, 9vw, 7rem);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(15rem, 0.75fr);
+  align-items: end;
+  gap: clamp(2rem, 7vw, 6rem);
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 850;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3 {
+  margin-top: 0;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+h1 {
+  max-width: 14ch;
+  margin-bottom: 1.5rem;
+  font-size: clamp(2.8rem, 7vw, 6rem);
+}
+
+h2 {
+  margin-bottom: 1.2rem;
+  font-size: clamp(2rem, 4vw, 3.3rem);
+}
+
+h3 {
+  margin-bottom: 0.8rem;
+  font-size: 1.25rem;
+}
+
+.hero-copy,
+.section-copy,
+.focus-card p,
+.games-placeholder p {
+  color: var(--muted);
+}
+
+.hero-copy {
+  max-width: 42rem;
+  margin: 0 0 2rem;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+}
+
+.primary-link {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  padding: 0.7rem 1.1rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #04110d;
+  font-weight: 850;
+  text-decoration: none;
+}
+
+.primary-link:hover {
+  background: var(--accent-strong);
+}
+
+.status-card,
+.focus-card,
+.games-placeholder {
+  border: 1px solid var(--border);
+  background: linear-gradient(145deg, rgb(23 33 49 / 90%), rgb(16 23 34 / 78%));
+  box-shadow: var(--shadow);
+}
+
+.status-card {
+  padding: 1.5rem;
+  border-radius: 1.2rem;
+}
+
+.status-card p {
+  margin: 0.8rem 0 0.25rem;
+  color: var(--muted);
+}
+
+.status-dot {
+  display: block;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.content-section {
+  scroll-margin-top: 5.5rem;
+  padding: clamp(3.5rem, 8vw, 6.5rem) 0;
+  border-top: 1px solid var(--border);
+}
+
+.split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 7vw, 6rem);
+}
+
+.section-copy {
+  margin: 2.1rem 0 0;
+  font-size: 1.1rem;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.focus-card {
+  min-height: 15rem;
+  padding: 1.5rem;
+  border-radius: 1rem;
+}
+
+.focus-card > span {
+  display: block;
+  margin-bottom: 3.8rem;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 850;
+}
+
+.focus-card p {
+  margin-bottom: 0;
+}
+
+.games-section {
+  background: rgb(16 23 34 / 48%);
+}
+
+.games-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: 1.2rem;
+}
+
+.games-placeholder p {
+  max-width: 43rem;
+  margin-bottom: 0;
+}
+
+.planned-badge {
+  flex: 0 0 auto;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid rgb(98 230 186 / 48%);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.site-footer {
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+@media (max-width: 48rem) {
+  .nav-shell,
+  .games-placeholder {
+    align-items: flex-start;
+  }
+
+  .nav-shell {
+    flex-direction: column;
+    padding-block: 0.85rem;
+  }
+
+  .nav-list {
+    justify-content: flex-start;
+  }
+
+  .hero-grid,
+  .split-grid,
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .status-card {
+    max-width: 26rem;
+  }
+
+  .section-copy {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 30rem) {
+  .section-shell,
+  .nav-shell {
+    width: min(calc(100% - 1.5rem), var(--max-width));
+  }
+
+  .nav-list {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .nav-list a {
+    padding-inline: 0.65rem;
+  }
+
+  .games-placeholder {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
